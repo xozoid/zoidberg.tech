@@ -74,7 +74,9 @@ const previewDataUrl = `data:image/webp;base64,${previewBuffer.toString("base64"
   </a>
   {
     caption && (
-      <figcaption class="text-sm text-on-surface-variant">{caption}</figcaption>
+      <figcaption class="mx-auto prose text-center text-sm text-balance text-on-surface-variant">
+        {caption}
+      </figcaption>
     )
   }
 </figure>
