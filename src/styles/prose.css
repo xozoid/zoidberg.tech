@@ -27,13 +27,64 @@
     --tw-prose-kbd-shadows: 255 255 255;
   }
 
-  h1,
-  h2,
-  h3 {
+  :where(h1, h2, h3) {
     @apply font-serif text-primary normal-case;
   }
 
   :where(pre, code, kbd) {
     border-radius: 0;
+  }
+
+  :where(table) {
+    & td,
+    & th {
+      @apply px-1 py-1 lining-nums tabular-nums;
+      @apply align-middle;
+
+      @variant first {
+        @apply pl-2;
+      }
+      @variant last {
+        @apply pr-2;
+      }
+    }
+
+    & td[colspan] {
+      @apply text-center;
+    }
+
+    & th {
+      @apply text-center;
+    }
+
+    & th[colspan] {
+      @apply border-b border-outline-variant;
+    }
+
+    & > tbody {
+      @variant not-last {
+        @apply border-b;
+      }
+
+      @variant not-hover {
+        & > tr {
+          @apply even:bg-surface-container;
+        }
+      }
+
+      & > tr {
+        @variant hover {
+          & > th,
+          &,
+          td {
+            @apply bg-surface-container-high;
+          }
+        }
+      }
+
+      &:has(tr:hover) td[scope="rowgroup"] {
+        @apply bg-surface-container-high;
+      }
+    }
   }
 }

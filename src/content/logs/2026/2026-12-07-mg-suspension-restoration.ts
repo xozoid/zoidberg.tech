@@ -90,9 +90,9 @@ const mgSuspensionRestoration = {
     </p>
 
     <figure>
-      <table class="tabular-nums">
+        <table class="[&_td:nth-child(4)]:font-bold [&_td:nth-child(n+3)]:text-center">
         <thead>
-          <tr class="[&>th:nth-child(n+3)]:text-center">
+          <tr>
             <th>Parameter</th>
             <th>Condition</th>
             <th>Min<sup>1</sup></th>
@@ -101,14 +101,14 @@ const mgSuspensionRestoration = {
             <th>Unit</th>
           </tr>
         </thead>
-        <tbody class="[&_td:nth-child(n+3)]:text-center [&_td:nth-child(4)]:font-bold">
+        <tbody>
           <tr>
-            <td scope="rowgroup" rowspan="2" class="align-middle">Shock length</td>
+            <td rowspan="2" scope="rowgroup">Shock length</td>
             <td>Max bump</td>
             <td>9.50</td>
             <td>10.09</td>
             <td>13.50</td>
-            <td rowspan="2" class="align-middle">in</td>
+            <td rowspan="2" scope="rowgroup">in</td>
           </tr>
           <tr>
             <td hidden></td>
@@ -118,13 +118,15 @@ const mgSuspensionRestoration = {
             <td>13.50</td>
             <td hidden></td>
           </tr>
+        </tbody>
+        <tbody>
           <tr>
-            <td scope="rowgroup" rowspan="3" class="align-middle">Camber</td>
+            <td rowspan="3" scope="rowgroup">Camber</td>
             <td>Rest</td>
             <td>−1.00</td>
             <td>−0.75</td>
             <td>−0.50</td>
-            <td rowspan="3" class="align-middle">°</td>
+            <td rowspan="3" scope="rowgroup">°</td>
           </tr>
           <tr>
             <td hidden></td>
@@ -142,6 +144,8 @@ const mgSuspensionRestoration = {
             <td>0.50</td>
             <td hidden></td>
           </tr>
+        </tbody>
+        <tbody>
           <tr>
             <td>Camber slope</td>
             <td>Rest</td>
@@ -331,7 +335,7 @@ const mgSuspensionRestoration = {
       No picture, because a tower of 14 shipping boxes is boring. 😴
     </p>
 
-    <table>
+    <table class="[&_td:nth-child(n+2)]:text-center">
       <thead>
         <tr>
           <th>Parameter</th>

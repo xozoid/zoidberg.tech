@@ -166,20 +166,6 @@
     @apply bg-surface text-on-surface;
   }
 
-  table td {
-    @apply px-1 py-0.5;
-  }
-
-  table > thead {
-    @apply sticky top-0 z-10;
-    @apply bg-surface;
-  }
-
-  table > tbody > tr {
-    @apply even:bg-surface-container;
-    @apply hover:bg-surface-container-high;
-  }
-
   hr {
     @apply border-outline-variant;
   }
@@ -269,10 +255,6 @@
 
     & table {
       @apply w-full border-collapse border;
-    }
-
-    & table > tbody > tr:hover {
-      background-color: transparent;
     }
 
     & td {
