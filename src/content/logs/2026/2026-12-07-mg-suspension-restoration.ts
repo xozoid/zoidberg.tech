@@ -5,6 +5,16 @@ import imgRearAxle from "src/assets/logs/2026/2026-12-07-mg-rear-axle.jpg";
 import imgGeometry from "src/assets/logs/2026/2026-12-07-mg-suspension-geometry.png";
 import imgSweep from "src/assets/logs/2026/2026-12-07-mg-suspension-sweep.png";
 import type { LogEntry } from "src/content/logs/types";
+import { createFootnotes } from "src/lib/footnotes";
+
+const suspensionNotes = createFootnotes({
+  targets: "Minimum and maximum design targets",
+  peakToPeak: "Peak-to-peak variation",
+  clearance: "Minimum location with sufficient clearance to small body shock",
+  softTarget:
+    "Soft target is exceeded here; no solution meeting all targets found",
+  stockLocation: "Stock location ±0.25 in",
+});
 
 const mgSuspensionRestoration = {
   title: "Suspension design, axle restoration, and battery delivery",
@@ -95,9 +105,9 @@ const mgSuspensionRestoration = {
           <tr>
             <th>Parameter</th>
             <th>Condition</th>
-            <th>Min<sup>1</sup></th>
+            <th>Min${suspensionNotes.ref("targets")}</th>
             <th>Computed</th>
-            <th>Max<sup>1</sup></th>
+            <th>Max${suspensionNotes.ref("targets")}</th>
             <th>Unit</th>
           </tr>
         </thead>
@@ -163,7 +173,7 @@ const mgSuspensionRestoration = {
             <td>°</td>
           </tr>
           <tr>
-            <td>Bump steer<sup>2</sup></td>
+            <td>Bump steer${suspensionNotes.ref("peakToPeak")}</td>
             <td>Straight ahead</td>
             <td>—</td>
             <td>0.02</td>
@@ -173,16 +183,16 @@ const mgSuspensionRestoration = {
           <tr>
             <td>Steering arm X</td>
             <td>Max droop</td>
-            <td>18.13<sup>3</sup></td>
+            <td>18.13${suspensionNotes.ref("clearance")}</td>
             <td>18.17</td>
             <td>—</td>
             <td>in</td>
           </tr>
           <tr>
-            <td>Roll-center movement<sup>2</sup></td>
+            <td>Roll-center movement${suspensionNotes.ref("peakToPeak")}</td>
             <td>—</td>
             <td>—</td>
-            <td>4.25<sup>4</sup></td>
+            <td>4.25${suspensionNotes.ref("softTarget")}</td>
             <td>2.00</td>
             <td>in</td>
           </tr>
@@ -197,21 +207,15 @@ const mgSuspensionRestoration = {
           <tr>
             <td>Wheel center X</td>
             <td>Rest</td>
-            <td>23.45<sup>5</sup></td>
+            <td>23.45${suspensionNotes.ref("stockLocation")}</td>
             <td>23.90</td>
-            <td>23.95<sup>5</sup></td>
+            <td>23.95${suspensionNotes.ref("stockLocation")}</td>
             <td>in</td>
           </tr>
         </tbody>
       </table>
       <figcaption class="text-sm ml-4">
-        <ol>
-          <li>Minimum and maximum design targets</li>
-          <li>Peak-to-peak variation</li>
-          <li>Minimum location with sufficient clearance to small body shock</li>
-          <li>Soft target is exceeded here; no solution meeting all targets found</li>
-          <li>Stock location ±0.25 in</li>
-        </ol>
+        ${suspensionNotes.list()}
       </figcaption>
     </figure>
     `,
