@@ -16,6 +16,7 @@ buildable
 Clarkston
 cloud_off
 Colemak
+coilovers
 Cougs
 cyanoacrylate
 dark_mode

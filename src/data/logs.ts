@@ -4,11 +4,13 @@ import honeyHarvest from "src/content/logs/2026/2026-08-15-honey-harvest";
 import mgBaselining from "src/content/logs/2026/2026-07-25-baselining-the-mg";
 import mgBlasting from "src/content/logs/2026/2026-10-05-mg-blasting";
 import mgGlider from "src/content/logs/2026/2026-08-30-mg-glider";
+import mgSuspensionRestoration from "src/content/logs/2026/2026-12-07-mg-suspension-restoration";
 import vaultPostmortem from "src/content/logs/2026/2026-08-09-vault-postmortem";
 
 import type { LogEntry } from "src/content/logs/types";
 
 export const logs: readonly LogEntry[] = [
+  mgSuspensionRestoration,
   plex2shell,
   dnssecIncident,
   honeyHarvest,
